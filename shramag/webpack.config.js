@@ -1,3 +1,4 @@
+// obtained from https://github.com/facebook/create-react-app/issues/3365#issuecomment-376546407
 const path = require("path")
 const UglifyJsPlugin = require("uglifyjs-webpack-plugin")
 const glob = require("glob")
