@@ -1,33 +1,43 @@
 import json
 import os
+
+
 def load_javascript_file(path):
-    # Read the file
     with open(path, 'r') as file:
-        content = file.read()
+        file_contents = file.read()
+        file_contents = json.dumps(file_contents)
+        file_contents = file_contents[1:-1]
+    return file_contents
 
-    # Escape quotes
-    content = json.dumps(content)
 
-    # Remove the quotes added by json.dumps
-    content = content[1:-1]
+def escape_js_content(file_path='../dist/build/static/js/bundle.min.js'):
+    contents = load_javascript_file(file_path)
+    replace_ops = [['\n', '\\n'], ['`', '\`'], ["'", "\'"], ['"', '\"']]
+    for op in replace_ops:
+        contents = contents.replace(op[0], op[1])
 
-    return content
+    ## contents = contents.replace('\\', '\\\\')
+    ## contents = contents.replace('/', '\/')
+    # contents = contents.replace('\n', '\\n')
+    ## contents = contents.replace('\t', '\\t')
+    ## contents = contents.replace('\0', '\\0')
+    # contents = contents.replace('`', '\`')
+    # contents = contents.replace("'", "\'")
+    # contents = contents.replace('"', '\"')
+    ## contents = contents.replace('${', '\\${')
+    return contents
 
-# Use the function
-try:
-    content = load_javascript_file('../dist/bundle.min.js')
-    # content = content.replace('\\', '\\\\')
-    # content = content.replace('/', '\/')
-    content = content.replace('\n', '\\an')
-    # content = content.replace('\t', '\\t')
-    # content = content.replace('\0', '\\0')
-    content = content.replace('`', '\`')
-    content = content.replace("'", "\'")
-    content = content.replace('"', '\"')
-    # content = content.replace('${', '\\${')
-    content = "const jsCode = `"+content+"`;"
-    with open(parent_dir+'/min_escaped.js', 'w') as file:
-        file.write(content)
-    os.system("cd "+parent_dir+" && cat head.html min_escaped.js tail.html > index_gen.html")
-except Exception as e:
-    print('Error: ', str(e))
+
+def generate_magazine_dist_file():
+    try:
+        js_bundle_file_path = '../dist/build/static/js/bundle.min.js'
+        content = "const jsCode = `" + escape_js_content(js_bundle_file_path) + "`;"
+        with open('./min_escaped.js', 'w') as file:
+            file.write(content)
+        os.system(" cat head.html min_escaped.js tail.html > shramajeevi_magazine.html")
+    except Exception as e:
+        print('Error: ', str(e))
+
+
+if __name__ == '__main__':
+    generate_magazine_dist_file()
