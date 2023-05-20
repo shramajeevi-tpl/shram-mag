@@ -30,11 +30,12 @@ def escape_js_content(file_path='../dist/build/static/js/bundle.min.js'):
 
 def generate_magazine_dist_file():
     try:
+        os.system('mkdir -p dist')
         js_bundle_file_path = '../dist/build/static/js/bundle.min.js'
         content = "const jsCode = `" + escape_js_content(js_bundle_file_path) + "`;"
-        with open('./min_escaped.js', 'w') as file:
+        with open('./dist/min_escaped.js', 'w') as file:
             file.write(content)
-        os.system(" cat head.html min_escaped.js tail.html > shramajeevi_magazine.html")
+        os.system(" cat head.html ./dist/min_escaped.js tail.html > shramajeevi_magazine.html")
     except Exception as e:
         print('Error: ', str(e))
 
