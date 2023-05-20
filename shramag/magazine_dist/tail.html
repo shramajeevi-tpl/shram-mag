@@ -1,0 +1,15 @@
+const blob = new Blob([jsCode], {type: 'text/javascript'});
+const swSrcUrl = URL.createObjectURL(blob);
+
+var scriptTag = document.createElement('script');
+
+scriptTag.setAttribute('src',swSrcUrl);
+document.head.appendChild(scriptTag);
+</script>
+</head>
+<body>
+<noscript>You need to enable JavaScript to run this app.</noscript>
+
+<div id="root"></div>
+</body>
+</html>
