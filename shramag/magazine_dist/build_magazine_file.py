@@ -27,15 +27,22 @@ def escape_js_content(file_path='../dist/build/static/js/bundle.min.js'):
     ## contents = contents.replace('${', '\\${')
     return contents
 
+def get_edition_name():
+    import datetime
+    from dateutil import relativedelta
+    next_month = datetime.date.today() + relativedelta.relativedelta(months=1)
+    return next_month.strftime("%Y-%m")
 
 def generate_magazine_dist_file():
     try:
+        output_file_name = f'shramajeevi_magazine-{get_edition_name()}.html'
         os.system('mkdir -p dist')
         js_bundle_file_path = '../dist/build/static/js/bundle.min.js'
         content = "const jsCode = `" + escape_js_content(js_bundle_file_path) + "`;"
         with open('./dist/min_escaped.js', 'w') as file:
             file.write(content)
-        os.system(" cat head.html ./dist/min_escaped.js tail.html > shramajeevi_magazine.html")
+        os.system(f" cat head.html ./dist/min_escaped.js tail.html > dist/{output_file_name}")
+        os.system(f"cp dist/{output_file_name} ../releases/")
     except Exception as e:
         print('Error: ', str(e))
 
