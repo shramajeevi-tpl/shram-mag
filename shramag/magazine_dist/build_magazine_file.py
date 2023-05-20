@@ -37,6 +37,7 @@ def generate_magazine_dist_file():
     try:
         output_file_name = f'shramajeevi_magazine-{get_edition_name()}.html'
         os.system('mkdir -p dist')
+        os.system('mkdir -p ../releases')
         js_bundle_file_path = '../dist/build/static/js/bundle.min.js'
         content = "const jsCode = `" + escape_js_content(js_bundle_file_path) + "`;"
         with open('./dist/min_escaped.js', 'w') as file:
