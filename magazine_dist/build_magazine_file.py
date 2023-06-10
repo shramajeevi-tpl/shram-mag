@@ -30,9 +30,9 @@ def escape_js_content(file_path='../dist/build/static/js/bundle.min.js'):
 
 def get_edition_name():
     import datetime
-    from dateutil import relativedelta
-    next_month = datetime.date.today() + relativedelta.relativedelta(months=1)
-    return next_month.strftime("%Y-%m")
+    # from dateutil import relativedelta
+    # next_month = datetime.date.today() + relativedelta.relativedelta(months=1)
+    return "2023-06" #next_month.strftime("%Y-%m")
 
 
 def generate_magazine_dist_file():
