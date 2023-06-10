@@ -34,7 +34,7 @@ def get_edition_name():
     # next_month = datetime.date.today() + relativedelta.relativedelta(months=1)
     return "2023-06" #next_month.strftime("%Y-%m")
 
-
+#final expected filename example: ಶ್ರಮಜೀವಿ ಕೃಷಿ ಜೂನ್ 2023
 def generate_magazine_dist_file():
     try:
         output_file_name = f'shramajeevi_magazine-{get_edition_name()}.pdf.html'
