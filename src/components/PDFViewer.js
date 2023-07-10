@@ -2,11 +2,10 @@
 import {Viewer, ViewMode} from '@react-pdf-viewer/core';
 import Favicon from 'react-favicon';
 import '@react-pdf-viewer/core/lib/styles/index.css';
-import {pdfData} from './pdf_data.js'
-import favicon from './favicon.ico';
+import favicon from '../favicon.ico';
 import {useCallback} from "react";
 
-function PDFViewer() {
+function PDFViewer({fileUrl}) {
 
     const setRenderRange = useCallback((visiblePagesRange) => {
         return {
@@ -18,7 +17,7 @@ function PDFViewer() {
     return (
         <div>
             <Favicon url={favicon}/>
-            <Viewer fileUrl={pdfData}
+            <Viewer fileUrl={fileUrl}
                     viewMode={ViewMode.SinglePage}
                     setRenderRange={setRenderRange}
             />;
