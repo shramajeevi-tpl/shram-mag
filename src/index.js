@@ -1,13 +1,33 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import App from './App';
+import EditionDisplay from './components/EditionDisplay';
 import reportWebVitals from './reportWebVitals';
+import {
+    createBrowserRouter,
+    RouterProvider,
+} from "react-router-dom";
+import LatestEdition from "./routes/LatestEdition";
+import {editionsMap} from "./resources/editions/EditionsList";
 
+const router = createBrowserRouter([
+    {
+        path: "/",
+        element: <LatestEdition/>
+    },
+    {
+        path:"/editions/2023/06",
+        element:<EditionDisplay filePath={editionsMap["202306"].filePath} />
+    },
+    {
+        path:"/editions/2023/07",
+        element:<EditionDisplay filePath={editionsMap["202307"].filePath} />
+    }
+]);
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+      <RouterProvider router={router} />
   </React.StrictMode>
 );
 
