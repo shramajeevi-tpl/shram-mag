@@ -21,6 +21,8 @@ root.render(
                        element={<EditionDisplay filePath={editionsMap["202307"].filePath}/>}/>
                 <Route path={"editions/2023-08"}
                        element={<EditionDisplay filePath={editionsMap["202308"].filePath}/>}/>
+                <Route path={"editions/2023-09"}
+                       element={<EditionDisplay filePath={editionsMap["202309"].filePath}/>}/>
                 <Route path="*" element={<UnknownPage/>}/>
             </Routes>
         </BrowserRouter>
