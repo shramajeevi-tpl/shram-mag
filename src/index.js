@@ -16,7 +16,7 @@ root.render(
             <Routes>
                 <Route index element={<LatestEdition/>}/>
                 {editionsList.map(e =>
-                    <Route path={"editions/" + e.edition}
+                    <Route path={"editions/" + e.edition} key={e.edition}
                            element={<EditionDisplay filePath={e.filePath}/>}
                     />)
                 }
