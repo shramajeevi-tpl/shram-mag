@@ -6,7 +6,7 @@ import reportWebVitals from './reportWebVitals';
 import {BrowserRouter, Route, Routes} from 'react-router-dom';
 
 import LatestEdition from "./routes/LatestEdition";
-import {editionsMap} from "./resources/editions/EditionsList";
+import {editionsList} from "./resources/editions/EditionsList";
 import UnknownPage from "./UnknownPage";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
@@ -15,18 +15,11 @@ root.render(
         <BrowserRouter>
             <Routes>
                 <Route index element={<LatestEdition/>}/>
-                <Route path={"editions/2023-06"}
-                       element={<EditionDisplay filePath={editionsMap["202306"].filePath}/>}/>
-                <Route path={"editions/2023-07"}
-                       element={<EditionDisplay filePath={editionsMap["202307"].filePath}/>}/>
-                <Route path={"editions/2023-08"}
-                       element={<EditionDisplay filePath={editionsMap["202308"].filePath}/>}/>
-                <Route path={"editions/2023-09"}
-                       element={<EditionDisplay filePath={editionsMap["202309"].filePath}/>}/>
-                <Route path={"editions/2023-10"}
-                       element={<EditionDisplay filePath={editionsMap["202310"].filePath}/>}/>
-                <Route path={"editions/2023-11"}
-                       element={<EditionDisplay filePath={editionsMap["202311"].filePath}/>}/>
+                {editionsList.map(e =>
+                    <Route path={"editions/" + e.edition}
+                           element={<EditionDisplay filePath={e.filePath}/>}
+                    />)
+                }
                 <Route path="*" element={<UnknownPage/>}/>
             </Routes>
         </BrowserRouter>

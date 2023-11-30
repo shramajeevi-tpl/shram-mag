@@ -6,7 +6,7 @@ function LatestEdition() {
     editionsList.sort(
         (a, b) => b.edition - a.edition);
     const latestEdition = editionsList[0];
-    return (<EditionDisplay filePath={latestEdition.fileUrl}/>);
+    return (<EditionDisplay filePath={latestEdition.filePath}/>);
 }
 
 export default LatestEdition;
