@@ -7,6 +7,7 @@ import november_2023 from "./ಶ್ರಮಜೀವಿ ಕೃಷಿ - 2023-11.pdf
 import december_2023 from "./ಶ್ರಮಜೀವಿ ಕೃಷಿ - 2023-12.pdf";
 
 export const editionsList = [
+    // KEEP IT IN ASCENDING ORDER!
     {edition: "2023-06", filePath: june_2023},
     {edition: "2023-07", filePath: july_2023},
     {edition: "2023-08", filePath: august_2023},
