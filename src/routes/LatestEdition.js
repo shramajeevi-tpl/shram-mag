@@ -3,9 +3,7 @@ import {editionsList} from "../resources/editions/EditionsList";
 
 
 function LatestEdition() {
-    editionsList.sort(
-        (a, b) => b.edition - a.edition);
-    const latestEdition = editionsList[0];
+    const latestEdition = editionsList[editionsList.length-1];
     return (<EditionDisplay filePath={latestEdition.filePath}/>);
 }
 
