@@ -13,6 +13,7 @@ import may_2024 from "./ಶ್ರಮಜೀವಿ ಕೃಷಿ - 2024-05.pdf";
 import june_2024 from "./ಶ್ರಮಜೀವಿ ಕೃಷಿ - 2024-06.pdf";
 import july_2024 from "./ಶ್ರಮಜೀವಿ ಕೃಷಿ - 2024-07.pdf";
 import august_2024 from "./ಶ್ರಮಜೀವಿ ಕೃಷಿ - 2024-08.pdf";
+import september_2024 from "./ಶ್ರಮಜೀವಿ ಕೃಷಿ - 2024-09.pdf";
 
 export const editionsList = [
     // KEEP IT IN ASCENDING ORDER!
@@ -30,5 +31,6 @@ export const editionsList = [
     {edition: "2024-05", filePath: may_2024},
     {edition: "2024-06", filePath: june_2024},
     {edition: "2024-07", filePath: july_2024},
-    {edition: "2024-08", filePath: august_2024}
+    {edition: "2024-08", filePath: august_2024},
+    {edition: "2024-09", filePath: september_2024},
 ];
