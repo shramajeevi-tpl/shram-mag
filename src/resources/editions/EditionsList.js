@@ -18,6 +18,7 @@ import october_2024 from "./ಶ್ರಮಜೀವಿ ಕೃಷಿ - 2024-10.pdf"
 import november_2024 from "./ಶ್ರಮಜೀವಿ ಕೃಷಿ - 2024-11.pdf";
 import december_2024 from "./ಶ್ರಮಜೀವಿ ಕೃಷಿ - 2024-12.pdf";
 import january_2025 from "./ಶ್ರಮಜೀವಿ ಕೃಷಿ - 2025-01.pdf";
+import february_2025 from "./ಶ್ರಮಜೀವಿ ಕೃಷಿ - 2025-02.pdf";
 
 export const editionsList = [
     // KEEP IT IN ASCENDING ORDER!
@@ -41,4 +42,5 @@ export const editionsList = [
     {edition: "2024-11", filePath: november_2024},
     {edition: "2024-12", filePath: december_2024},
     {edition: "2025-01", filePath: january_2025},
+    {edition: "2025-02", filePath: february_2025}
 ];
