@@ -1,7 +1,7 @@
 export const editionsList = (() => {
     const editions = [];
     const start = new Date(2023, 5); 
-    const end = new Date(2026, 10);  
+    const end = new Date(2026, 11);  
 
     for (let d = new Date(start); d <= end; d.setMonth(d.getMonth() + 1)) {
         const year = d.getFullYear();
